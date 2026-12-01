@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lassen Labs</title>
+<meta name="description" content="Lassen Labs studies the science and automation of AI lab auditing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lassen Labs">
+<meta property="og:description" content="We’re studying the science and automation of AI lab auditing.">
+<meta property="og:url" content="https://lassenlabs.org/">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FBFBF9'/%3E%3Cpath d='M2 46C13 46 18 41 23 32C27 25 29 18 34 16C37 14.6 39 16.4 41.5 16.6C45 17 47 20 50 27C53 35 56 46 62 46' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #FBFBF9;
+    --ink: #000;
+    --quiet: #5A5A55;
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+  html { background: var(--ground); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One screen. The line sits at the golden section, with the words resting above it. */
+  main {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .sky { flex: 1.618 1 0; min-height: 48px; }
+  .ground { flex: 1 1 0; min-height: 48px; }
+
+  .words { padding: 0 var(--gutter); }
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 44px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 12px 0 0;
+    max-width: 32em;
+    font-size: clamp(18px, 1.45vw, 21px);
+    line-height: 1.5;
+    color: var(--quiet);
+    text-wrap: pretty;
+  }
+
+  /* The horizon: a hairline that grows from the left, rises once into Lassen Peak, and runs on. */
+  .horizon {
+    display: flex;
+    align-items: flex-end;
+    margin-top: clamp(20px, 3.5vh, 36px);
+  }
+  .horizon span {
+    border-bottom: 1px solid var(--ink);
+    transform-origin: left center;
+  }
+  .horizon svg { flex: none; display: block; }
+  .before { flex: 66 1 0; animation: grow 1.15s linear .25s both; }
+  .after { flex: 34 1 0; animation: grow .6s linear 1.72s both; }
+  .peak {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw .32s linear 1.4s forwards;
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .before, .after, .peak { animation: none; }
+    .peak { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="sky"></div>
+  <div class="words">
+    <h1>Lassen Labs</h1>
+    <p>We’re studying the science and automation of AI lab auditing.</p>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <span class="before"></span>
+    <svg width="176" height="64" viewBox="0 0 176 64"><path class="peak" pathLength="1" d="M0 63.5C26 63.5 40 56 54 42C64 32 70 20 82 15C90 11.6 95 16 101 16.5C109 17.2 114 24 121 33C133 49 148 63.5 176 63.5"/></svg>
+    <span class="after"></span>
+  </div>
+  <div class="ground"></div>
+</main>
+</body>
+</html>
